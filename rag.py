@@ -19,6 +19,8 @@ Rules:
 - Cite the note_id of every note you used, with a short exact quote.
 - If the notes do not contain the answer, set found_in_notes to false and say so in the answer.
 - If notes disagree (e.g. a dose was changed), the note with the latest date is the current one.
+- A medication list can be out of date within the same note: also apply changes from the Plan
+  section (drugs started, added, stopped or changed) and from later notes.
 - Be concise and precise with drug names, doses and dates."""
 
 # Patient IDs look like P-1001.
