@@ -1,0 +1,18 @@
+Note ID: note_004
+Patient: P-1002
+Date: 2026-05-20
+Department: Endocrinology
+Type: Follow-up visit
+
+Interval history: Patient reports mild gastrointestinal upset in the first weeks of metformin, now resolved. Following dietary plan, lost 3 kg.
+
+Investigations: HbA1c 7.1%. Fasting glucose 7.0 mmol/L. LDL cholesterol 3.1 mmol/L.
+
+Medications: metformin 1000 mg twice daily.
+
+Assessment: Type 2 diabetes, improving control.
+
+Plan:
+- Continue metformin 1000 mg twice daily.
+- Start atorvastatin 20 mg once daily for cardiovascular risk reduction.
+- Repeat HbA1c in 3 months.

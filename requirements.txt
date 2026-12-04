@@ -1,0 +1,16 @@
+# LangChain: connects the pipeline pieces
+langchain-core
+langchain-text-splitters
+langchain-huggingface
+langchain-qdrant
+langchain-google-genai
+
+# Vector database
+qdrant-client
+
+# Hugging Face models (embeddings + Whisper)
+sentence-transformers
+transformers
+
+# Structured output / validation
+pydantic>=2

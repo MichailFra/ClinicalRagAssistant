@@ -1,0 +1,19 @@
+Note ID: note_002
+Patient: P-1001
+Date: 2026-04-01
+Department: Cardiology
+Type: Follow-up visit
+
+Interval history: Exercise stress test performed on 2026-03-20 was positive, with 2 mm ST depression in leads V4-V6 at 7 METs. Patient reports fewer chest pain episodes since starting medication; used nitroglycerin twice in the past month.
+
+Examination: BP 136/84 mmHg, HR 70 bpm. Ankle oedema unchanged.
+
+Medications: aspirin 100 mg, atorvastatin 40 mg, ramipril 10 mg, metformin 1000 mg twice daily, nitroglycerin as needed.
+
+Assessment: Stable angina with positive stress test. Blood pressure improved.
+
+Plan:
+- Add bisoprolol 2.5 mg once daily.
+- Schedule coronary angiography.
+- Repeat lipid panel in 8 weeks.
+- Patient advised to call emergency services if chest pain lasts more than 15 minutes.

@@ -1,0 +1,23 @@
+Note ID: note_001
+Patient: P-1001
+Date: 2026-03-02
+Department: Cardiology
+Type: Outpatient visit
+
+Chief complaint: Exertional chest tightness for 3 weeks, relieved by rest.
+
+History: 64-year-old male with hypertension and type 2 diabetes. Former smoker (30 pack-years, quit 2019). Father had myocardial infarction at 58.
+
+Examination: BP 152/94 mmHg, HR 78 bpm, regular. No murmurs. Mild bilateral ankle oedema.
+
+Investigations: Resting ECG shows sinus rhythm without acute ST changes. LDL cholesterol 3.9 mmol/L. HbA1c 7.8%.
+
+Assessment: Suspected stable angina.
+
+Plan:
+- Start aspirin 100 mg once daily.
+- Start atorvastatin 40 mg once daily.
+- Increase ramipril from 5 mg to 10 mg once daily.
+- Sublingual nitroglycerin 0.4 mg as needed for chest pain.
+- Refer for exercise stress test.
+- Follow-up in 4 weeks.

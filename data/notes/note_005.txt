@@ -1,0 +1,22 @@
+Note ID: note_005
+Patient: P-1003
+Date: 2026-01-09
+Department: Emergency
+Type: Emergency admission
+
+Presentation: 29-year-old female with known asthma presenting with shortness of breath and wheeze for 6 hours after exposure to cat dander.
+
+Examination: RR 26/min, SpO2 92% on room air, HR 112 bpm. Diffuse expiratory wheeze. Able to speak in short sentences. Peak flow 55% of predicted.
+
+Treatment in ED: Salbutamol 5 mg nebulised three times back to back, ipratropium 0.5 mg nebulised, oral prednisolone 40 mg. Oxygen to target SpO2 94-98%.
+
+Response: After 1 hour, SpO2 96%, peak flow 78% of predicted, wheeze reduced.
+
+Assessment: Moderate acute asthma exacerbation, allergen-triggered.
+
+Plan:
+- Discharge with prednisolone 40 mg once daily for 5 days.
+- Increase inhaled budesonide/formoterol to 200/6 mcg, 2 puffs twice daily.
+- Review inhaler technique.
+- Allergy: cat dander. Avoid exposure.
+- GP follow-up within 2 days.

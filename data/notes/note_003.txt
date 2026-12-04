@@ -1,0 +1,20 @@
+Note ID: note_003
+Patient: P-1002
+Date: 2026-02-14
+Department: Endocrinology
+Type: Outpatient visit
+
+Chief complaint: Increased thirst and frequent urination for 2 months, unintentional weight loss of 4 kg.
+
+History: 45-year-old female, no prior chronic conditions. Mother has type 2 diabetes. BMI 31.
+
+Investigations: Fasting glucose 9.1 mmol/L. HbA1c 8.4%. eGFR 92 mL/min/1.73m2. Urine ketones negative.
+
+Assessment: Newly diagnosed type 2 diabetes mellitus.
+
+Plan:
+- Start metformin 500 mg twice daily with meals, increase to 1000 mg twice daily after 2 weeks if tolerated.
+- Referral to dietitian and diabetes education programme.
+- Target HbA1c below 7%.
+- Annual eye examination and foot check.
+- Repeat HbA1c in 3 months.

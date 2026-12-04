@@ -1,0 +1,23 @@
+Note ID: note_007
+Patient: P-1005
+Date: 2026-11-03
+Department: Internal Medicine
+Type: Admission note
+
+Presentation: 78-year-old male with 3 days of productive cough, fever 38.6 C and new confusion.
+
+History: COPD, atrial fibrillation on apixaban 5 mg twice daily. Allergies: none known.
+
+Examination: RR 24/min, SpO2 90% on room air, BP 104/62 mmHg, HR 98 bpm irregular. Crackles right lower zone.
+
+Investigations: CRP 186 mg/L, WBC 15.2 x10^9/L, urea 9.4 mmol/L. Chest X-ray: right lower lobe consolidation. CURB-65 score 3.
+
+Assessment: Severe community-acquired pneumonia.
+
+Plan:
+- IV co-amoxiclav 1.2 g three times daily plus oral clarithromycin 500 mg twice daily.
+- Oxygen to target SpO2 88-92% given COPD.
+- IV fluids, monitor urine output.
+- Continue apixaban.
+- Blood and sputum cultures.
+- Reassess in 48 hours for switch to oral antibiotics.

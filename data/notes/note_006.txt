@@ -1,0 +1,18 @@
+Note ID: note_006
+Patient: P-1004
+Date: 2026-06-11
+Department: General Surgery
+Type: Post-operative note
+
+Procedure: Laparoscopic cholecystectomy for symptomatic gallstones, performed 2026-06-10. Uncomplicated.
+
+Post-operative day 1: Patient comfortable, pain 3/10 controlled with paracetamol 1 g four times daily and ibuprofen 400 mg three times daily. Tolerating oral diet. Wounds clean and dry. Temperature 37.1 C.
+
+Allergies: Penicillin (rash).
+
+Plan:
+- Discharge home today.
+- Continue paracetamol and ibuprofen as needed for up to 7 days.
+- Avoid heavy lifting for 4 weeks.
+- Return if fever above 38 C, worsening abdominal pain or jaundice.
+- Wound check with practice nurse in 7-10 days.

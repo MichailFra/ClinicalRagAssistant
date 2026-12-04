@@ -1,0 +1,17 @@
+Note ID: note_008
+Patient: P-1005
+Date: 2026-11-07
+Department: Internal Medicine
+Type: Progress note
+
+Progress: Day 4 of admission. Afebrile for 36 hours, confusion resolved. SpO2 93% on 1 L oxygen. CRP fallen to 64 mg/L. Sputum culture grew Streptococcus pneumoniae, sensitive to amoxicillin.
+
+Medications: co-amoxiclav switched from IV to oral 625 mg three times daily. Clarithromycin stopped. Apixaban continued.
+
+Assessment: Improving community-acquired pneumonia.
+
+Plan:
+- Complete 7 days total antibiotics.
+- Wean oxygen; plan discharge when SpO2 stable at baseline on room air.
+- Pneumococcal and influenza vaccination before discharge.
+- Follow-up chest X-ray in 6 weeks.
