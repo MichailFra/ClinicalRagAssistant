@@ -39,7 +39,7 @@ flowchart LR
     A[Clinical notes] --> B[Split into chunks<br/>LangChain]
     B --> C[Embeddings<br/>Hugging Face]
     C --> D[(Qdrant)]
-    Q[Question<br/>typed or voice → Whisper] --> E[Find closest chunks]
+    Q[Question<br/>typed or voice with Whisper] --> E[Find closest chunks]
     D --> E
     E --> F[Answer from chunks only<br/>Gemini]
     F --> G[Check format<br/>Pydantic]
