@@ -2,6 +2,8 @@
 
 Ask questions about a patient's clinical notes, typed or spoken, and get a short answer with the exact sources it came from.
 
+It is a small end-to-end example of using an LLM carefully with medical records: the answer must come from the notes, cite them, and say clearly when the information isn't there.
+
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MichailFra/ClinicalRagAssistant/blob/main/run_on_colab.ipynb)
 
 **Built with:** LangChain · Hugging Face · Qdrant · Pydantic · Whisper · Gemini
@@ -32,11 +34,16 @@ Found in notes: False
 
 This is a **RAG** (retrieval-augmented generation) system: first find the relevant parts of the notes, then let the LLM answer only from them.
 
-```
-Once:          notes → split into chunks → embeddings → Qdrant
-
-Per question:  question (or voice → Whisper) → find closest chunks in Qdrant
-               → Gemini answers from those chunks only → Pydantic checks the answer
+```mermaid
+flowchart LR
+    A[Clinical notes] --> B[Split into chunks<br/>LangChain]
+    B --> C[Embeddings<br/>Hugging Face]
+    C --> D[(Qdrant)]
+    Q[Question<br/>typed or voice → Whisper] --> E[Find closest chunks]
+    D --> E
+    E --> F[Answer from chunks only<br/>Gemini]
+    F --> G[Check format<br/>Pydantic]
+    G --> H[Answer + sources]
 ```
 
 1. **Split:** each note is cut into small chunks (LangChain). Every chunk keeps its header, so it always knows which patient and date it belongs to.
@@ -97,3 +104,9 @@ python evaluate.py                                       # run the test set
 - The patient filter only works when the question includes a patient ID.
 - The embedding model works best in English and isn't trained on medical text. A medical or multilingual model could improve search.
 - The test checks for keywords, so it can miss correct answers that are worded differently.
+
+## Next steps
+
+- Grow the test set with more notes and more types of questions.
+- Try a medical or multilingual embedding model, so German questions can be searched directly without translation.
+- Explore privacy-preserving training (e.g. federated learning), so models could learn from hospital data without the data leaving the hospital.
