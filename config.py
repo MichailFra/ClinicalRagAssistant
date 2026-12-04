@@ -23,7 +23,7 @@ TOP_K = 4
 
 # LLM (Gemini). Needs GOOGLE_API_KEY in the environment.
 # If this model name is retired, set GEMINI_MODEL to a current one from Google AI Studio.
-LLM_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+LLM_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 # Hugging Face speech recognition model. Use openai/whisper-base or -tiny if too slow.
 WHISPER_MODEL = os.getenv("WHISPER_MODEL", "openai/whisper-small")

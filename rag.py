@@ -49,7 +49,8 @@ def format_context(docs: list[Document]) -> str:
 class ClinicalRAG:
     def __init__(self):
         self.store = load_vectorstore()
-        llm = ChatGoogleGenerativeAI(model=config.LLM_MODEL, temperature=0)
+        # No temperature setting: current Gemini models use fixed sampling and ignore it.
+        llm = ChatGoogleGenerativeAI(model=config.LLM_MODEL)
         # with_structured_output makes the LLM return a ClinicalAnswer object
         # (validated by Pydantic) instead of free text.
         self.chain = PROMPT | llm.with_structured_output(ClinicalAnswer)
