@@ -32,6 +32,7 @@ Found in notes: False
 
 This is a **RAG** (retrieval-augmented generation) system: first find the relevant parts of the notes, then let the LLM answer only from them.
 
+```
 Once:
   1. Split the notes into chunks
   2. Turn them into embeddings
@@ -42,6 +43,7 @@ Per question:
   2. Find the closest chunks in Qdrant
   3. Gemini answers only from those chunks
   4. Pydantic checks the answer
+```
 
 1. **Split:** each note is cut into small chunks (LangChain). Every chunk keeps its header, so it always knows which patient and date it belongs to.
 2. **Embed:** a Hugging Face model turns each chunk into a vector. Texts with similar meaning get similar vectors.
