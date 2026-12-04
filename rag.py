@@ -23,8 +23,9 @@ Rules:
   section (drugs started, added, stopped or changed) and from later notes.
 - Be concise and precise with drug names, doses and dates."""
 
-# Patient IDs look like P-1001.
-PATIENT_ID = re.compile(r"\bP-\d{4}\b")
+# Patient IDs are stored as P-1001. Questions (especially from Whisper) may write
+# them as P1001, P 1001 or p-1001, so all of these are accepted and normalised.
+PATIENT_ID = re.compile(r"\bP[\s-]?(\d{4})\b", re.IGNORECASE)
 
 PROMPT = ChatPromptTemplate.from_messages(
     [
@@ -70,7 +71,7 @@ class ClinicalRAG:
                 must=[
                     models.FieldCondition(
                         key="metadata.patient",  # LangChain stores metadata under "metadata"
-                        match=models.MatchValue(value=match.group()),
+                        match=models.MatchValue(value=f"P-{match.group(1)}"),
                     )
                 ]
             )

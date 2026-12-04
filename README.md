@@ -22,7 +22,7 @@ question (text, or audio → Whisper) → embed → Qdrant similarity search (to
 3. **Vector database:** Qdrant stores the vectors with their text and metadata, and finds the chunks closest to the question's vector (cosine similarity). If the question names a patient (e.g. `P-1001`), a metadata filter restricts the search to that patient's notes, so similar notes from other patients can't leak into the answer.
 4. **Generation:** only the retrieved chunks are given to the LLM, with instructions to answer from them alone, cite note IDs, and treat the most recent note as current when notes disagree. This grounds the answer and reduces hallucination.
 5. **Structured output:** the LLM must return a `ClinicalAnswer` (answer, sources with quotes, confidence, `found_in_notes`). Pydantic validates it, so malformed output is caught instead of passed on.
-6. **Speech (optional):** Whisper transcribes a spoken question, which then goes through the same pipeline.
+6. **Speech (optional):** Whisper transcribes a spoken question, which then goes through the same pipeline. With `--translate`, a question spoken in another language (e.g. German) is translated to English by Whisper, so it matches the English notes. Patient IDs are recognised in any spoken form Whisper produces (`P1001`, `P 1001`, `P-1001`).
 
 ## Project structure
 
@@ -49,6 +49,7 @@ export GOOGLE_API_KEY=your-key   # free key from Google AI Studio
 python main.py ingest
 python main.py ask "What medications is patient P-1001 currently taking?" --show-chunks
 python main.py ask --audio question.wav   # needs ffmpeg
+python main.py ask --audio frage.mp3 --translate   # German (or other) speech -> English
 ```
 
 ## Example output
@@ -58,6 +59,6 @@ _(To add after running: paste 2-3 real questions and answers here, including one
 ## Limitations and next steps
 
 - The patient filter only works when the question contains a patient ID. Questions without one search all notes.
-- The general-purpose embedding model is English-only and not trained on medical text. A biomedical or multilingual embedding model could improve retrieval (Whisper can transcribe other languages, but retrieval works best in English).
+- The general-purpose embedding model is English-only and not trained on medical text. A biomedical or multilingual embedding model could improve retrieval. For now, spoken questions in other languages should use `--translate`.
 - If you change `EMBEDDING_MODEL`, re-run `ingest`: vectors from different models can't be compared.
 - No evaluation set yet. Next step: a set of questions with known answers to measure retrieval accuracy and answer correctness.
