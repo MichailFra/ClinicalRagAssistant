@@ -71,6 +71,23 @@ Found in notes: True   Confidence: high
   - note_002: "Plan: - Add bisoprolol 2.5 mg once daily."
 ```
 
+Spoken question in German with `--translate` (`examples/question_de.mp3`):
+
+```
+Transcribed question: Which medicines do patients take P1001?
+
+Answer: Patient P-1001 is currently taking aspirin 100 mg, atorvastatin 40 mg, ramipril 10 mg,
+metformin 1000 mg twice daily, sublingual nitroglycerin as needed, and has newly added bisoprolol 2.5 mg once daily.
+```
+
+A question the notes cannot answer:
+
+```
+Question: What is the blood type of patient P-1003?
+Answer: The provided notes do not contain information regarding the blood type of patient P-1003.
+Found in notes: False
+```
+
 ## Issues found while testing
 
 - **Outdated medication list.** The first version answered the question above without bisoprolol: the note's "Medications" line lists drugs before the visit, and bisoprolol is only added in the Plan section. The model copied the list and cited it correctly, but the answer was still incomplete. Fixed with a prompt rule to apply Plan-section changes and later notes. A correct citation does not guarantee a correct answer, which is why the project has an evaluation set.
@@ -82,9 +99,11 @@ Found in notes: True   Confidence: high
 
 | Metric | Meaning | Result |
 |---|---|---|
-| Retrieval hit rate | The search returned at least one expected note | _to fill_ |
-| Answer accuracy | The answer contains all expected facts | _to fill_ |
-| Correct abstention | Says "not in the notes" when the answer is not there | _to fill_ |
+| Retrieval hit rate | The search returned at least one expected note | 15/15 |
+| Answer accuracy | The answer contains all expected facts | 15/15 |
+| Correct abstention | Says "not in the notes" when the answer is not there | 2/2 |
+
+Run with `all-MiniLM-L6-v2` (top-k = 4) and `gemini-3.5-flash-lite`. The test set is small and the notes are short, so these scores show the pipeline works end to end, not that it would perform this well on real clinical records.
 
 ## Limitations and next steps
 
