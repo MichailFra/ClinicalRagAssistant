@@ -6,3 +6,6 @@ qdrant_db/
 *.wav
 *.mp3
 *.m4a
+
+# Keep the example recordings
+!examples/*.mp3

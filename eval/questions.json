@@ -1,0 +1,19 @@
+[
+  {"question": "What medications is patient P-1001 currently taking?", "expected_notes": ["note_002"], "expected_keywords": ["bisoprolol", "aspirin", "atorvastatin", "ramipril"], "answerable": true},
+  {"question": "What was the result of P-1001's exercise stress test?", "expected_notes": ["note_002"], "expected_keywords": ["ST depression"], "answerable": true},
+  {"question": "What was P-1001's LDL cholesterol at the first cardiology visit?", "expected_notes": ["note_001"], "expected_keywords": ["3.9"], "answerable": true},
+  {"question": "What condition was patient P-1002 diagnosed with?", "expected_notes": ["note_003"], "expected_keywords": ["type 2 diabetes"], "answerable": true},
+  {"question": "What is the most recent HbA1c of P-1002?", "expected_notes": ["note_004"], "expected_keywords": ["7.1"], "answerable": true},
+  {"question": "Which statin was started for P-1002 and at what dose?", "expected_notes": ["note_004"], "expected_keywords": ["atorvastatin", "20"], "answerable": true},
+  {"question": "What triggered the asthma exacerbation of P-1003?", "expected_notes": ["note_005"], "expected_keywords": ["cat"], "answerable": true},
+  {"question": "Which oral steroid was P-1003 discharged with?", "expected_notes": ["note_005"], "expected_keywords": ["prednisolone"], "answerable": true},
+  {"question": "Does patient P-1004 have any drug allergies?", "expected_notes": ["note_006"], "expected_keywords": ["penicillin"], "answerable": true},
+  {"question": "Which operation did P-1004 have?", "expected_notes": ["note_006"], "expected_keywords": ["cholecystectomy"], "answerable": true},
+  {"question": "Which antibiotics was P-1005 started on at admission?", "expected_notes": ["note_007"], "expected_keywords": ["co-amoxiclav", "clarithromycin"], "answerable": true},
+  {"question": "Which organism grew in P-1005's sputum culture?", "expected_notes": ["note_008"], "expected_keywords": ["Streptococcus pneumoniae"], "answerable": true},
+  {"question": "Which anticoagulant does P-1005 take?", "expected_notes": ["note_007", "note_008"], "expected_keywords": ["apixaban"], "answerable": true},
+  {"question": "Which patient has a penicillin allergy?", "expected_notes": ["note_006"], "expected_keywords": ["P-1004"], "answerable": true},
+  {"question": "Which patient was admitted with pneumonia?", "expected_notes": ["note_007"], "expected_keywords": ["P-1005"], "answerable": true},
+  {"question": "What is the blood type of patient P-1003?", "expected_notes": [], "expected_keywords": [], "answerable": false},
+  {"question": "Does patient P-1004 smoke?", "expected_notes": [], "expected_keywords": [], "answerable": false}
+]

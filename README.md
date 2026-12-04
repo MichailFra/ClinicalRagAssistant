@@ -34,8 +34,11 @@ question (text, or audio → Whisper) → embed → Qdrant similarity search (to
 | `rag.py` | Retrieve → prompt → LLM → structured answer |
 | `asr.py` | Whisper speech recognition |
 | `main.py` | Command-line entry point |
+| `evaluate.py` | Runs the test set and reports the metrics |
 | `run_on_colab.ipynb` | Runs everything on Google Colab |
 | `data/notes/` | 8 synthetic notes for 5 patients |
+| `eval/questions.json` | 17 test questions with expected notes and answers |
+| `examples/` | Example spoken questions (English and German) |
 
 ## Run it
 
@@ -48,17 +51,44 @@ pip install -r requirements.txt
 export GOOGLE_API_KEY=your-key   # free key from Google AI Studio
 python main.py ingest
 python main.py ask "What medications is patient P-1001 currently taking?" --show-chunks
-python main.py ask --audio question.wav   # needs ffmpeg
-python main.py ask --audio frage.mp3 --translate   # German (or other) speech -> English
+python main.py ask --audio examples/question_en.mp3            # needs ffmpeg
+python main.py ask --audio examples/question_de.mp3 --translate
+python evaluate.py
 ```
 
 ## Example output
 
-_(To add after running: paste 2-3 real questions and answers here, including one the notes cannot answer.)_
+Spoken question (`examples/question_en.mp3`):
+
+```
+Transcribed question: What medication is patient P1001 currently taking?
+
+Answer: Patient P-1001 is currently taking aspirin 100 mg, atorvastatin 40 mg, ramipril 10 mg,
+metformin 1000 mg twice daily, sublingual nitroglycerin as needed, and bisoprolol 2.5 mg once daily
+(which was added in the plan of note_002).
+Found in notes: True   Confidence: high
+  - note_002: "Medications: aspirin 100 mg, atorvastatin 40 mg, ramipril 10 mg, metformin 1000 mg twice daily, nitroglycerin as needed."
+  - note_002: "Plan: - Add bisoprolol 2.5 mg once daily."
+```
+
+## Issues found while testing
+
+- **Outdated medication list.** The first version answered the question above without bisoprolol: the note's "Medications" line lists drugs before the visit, and bisoprolol is only added in the Plan section. The model copied the list and cited it correctly, but the answer was still incomplete. Fixed with a prompt rule to apply Plan-section changes and later notes. A correct citation does not guarantee a correct answer, which is why the project has an evaluation set.
+- **Patient ID format from speech.** Whisper transcribed "P1001" without the dash, so the patient filter did not apply and a chunk from another patient was retrieved. Fixed by accepting `P1001`, `P 1001` and `P-1001`.
+
+## Evaluation
+
+`evaluate.py` runs 17 questions with known answers from `eval/questions.json`, including questions without a patient ID and 2 questions the notes cannot answer.
+
+| Metric | Meaning | Result |
+|---|---|---|
+| Retrieval hit rate | The search returned at least one expected note | _to fill_ |
+| Answer accuracy | The answer contains all expected facts | _to fill_ |
+| Correct abstention | Says "not in the notes" when the answer is not there | _to fill_ |
 
 ## Limitations and next steps
 
 - The patient filter only works when the question contains a patient ID. Questions without one search all notes.
 - The general-purpose embedding model is English-only and not trained on medical text. A biomedical or multilingual embedding model could improve retrieval. For now, spoken questions in other languages should use `--translate`.
 - If you change `EMBEDDING_MODEL`, re-run `ingest`: vectors from different models can't be compared.
-- No evaluation set yet. Next step: a set of questions with known answers to measure retrieval accuracy and answer correctness.
+- The test set is small (17 questions on 8 notes). Keyword matching is a simple check: it can miss correct answers phrased differently.
