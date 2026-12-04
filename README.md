@@ -1,4 +1,4 @@
-# Clinical Notes Q&A Assistant
+# Clinical Notes RAG Q&A Assistant
 
 Ask questions about a patient's clinical notes, typed or spoken, and get a short answer with the exact sources it came from.
 
